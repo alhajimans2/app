@@ -1,11 +1,22 @@
+import java.util.Properties
+
 plugins {
     id 'com.android.application'
-    id 'com.google.gms.google-services'
+}
+
+// Load properties from .env file
+Properties properties = new Properties()
+if (rootProject.file("app/.env").exists()) {
+    properties.load(rootProject.file("app/.env").newDataInputStream())
 }
 
 android {
     namespace 'com.temzotech'
     compileSdk 34
+
+    buildFeatures {
+        buildConfig true
+    }
 
     defaultConfig {
         applicationId "com.temzotech"
@@ -13,6 +24,11 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
+
+        // Make .env properties available in BuildConfig
+        buildConfigField "String", "FIREBASE_API_KEY", "\"" + properties.getProperty("FIREBASE_API_KEY") + "\""
+        buildConfigField "String", "FIREBASE_APP_ID", "\"" + properties.getProperty("FIREBASE_APP_ID") + "\""
+        buildConfigField "String", "FIREBASE_PROJECT_ID", "\"" + properties.getProperty("FIREBASE_PROJECT_ID") + "\""
     }
 
     sourceSets {

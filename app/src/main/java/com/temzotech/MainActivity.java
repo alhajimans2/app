@@ -8,7 +8,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -98,9 +97,7 @@ public class MainActivity extends AppCompatActivity implements ServicesAdapter.O
 
         // See All Services
         Button seeAllServicesButton = findViewById(R.id.seeAllServicesButton);
-        seeAllServicesButton.setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, ServicesActivity.class));
-        });
+        seeAllServicesButton.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, ServicesActivity.class)));
 
         // Contact Buttons
         Button emailButton = findViewById(R.id.buttonSendEmail);

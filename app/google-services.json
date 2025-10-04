@@ -12,15 +12,33 @@
           "package_name": "com.temzotech"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "790775094800-o4du5f6s1l5hq3iaq4skkj1hbv7sip2i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.temzotech",
+            "certificate_hash": "7688fae76d27ebb631103cec4d022cb6d23bdc0c"
+          }
+        },
+        {
+          "client_id": "790775094800-8jefhnlvvjcdknoi8cqgp9hesfudbag5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDX6LP76_v6m_Cin2dA5TfVquClY-qbW0s"
+          "current_key": "AIzaSyC-wNwXC_R1KmFnMfUzGOyYa9EV-UwfpCM"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "790775094800-8jefhnlvvjcdknoi8cqgp9hesfudbag5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

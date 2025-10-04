@@ -25,6 +25,7 @@
     <uses-permission android:name="com.temzotech.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
+        android:name="com.temzotech.MyApplication"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -56,7 +57,7 @@
             android:exported="false" />
         <activity
             android:name="com.temzotech.MainActivity"
-            android:exported="false" />
+            android.exported="false" />
         <activity
             android:name="com.temzotech.ServiceDetailActivity"
             android:exported="false" />

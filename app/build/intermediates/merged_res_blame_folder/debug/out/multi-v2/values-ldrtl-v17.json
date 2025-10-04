@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.temzotech.app-mergeDebugResources-42:/values-ldrtl-v17/values-ldrtl-v17.xml",
+            "outputFile": "com.temzotech.app-mergeDebugResources-41:/values-ldrtl-v17/values-ldrtl-v17.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Temzo Tech\\.gradle\\caches\\transforms-3\\9c7a8c3303b7010ab2e1988213615e60\\transformed\\material-1.10.0\\res\\values-ldrtl-v17\\values-ldrtl-v17.xml",
+                    "source": "C:\\Users\\Temzo Tech\\.gradle\\caches\\transforms-3\\f8727619aaef34b364b0e06f31758c83\\transformed\\material-1.10.0\\res\\values-ldrtl-v17\\values-ldrtl-v17.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
