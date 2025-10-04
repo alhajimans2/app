@@ -1,0 +1,454 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.temzotech"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="23"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:5:5-67
+11-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+12-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:6:5-77
+12-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:6:22-74
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:26:5-79
+13-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:26:22-76
+14    <uses-permission android:name="android.permission.WAKE_LOCK" />
+14-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:24:5-68
+14-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:24:22-65
+15    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+15-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:25:5-79
+15-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:25:22-76
+16    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+16-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:26:5-88
+16-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:26:22-85
+17    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
+17-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:27:5-82
+17-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:27:22-79
+18    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+18-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:26:5-110
+18-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:26:22-107
+19    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+19-->[com.google.android.recaptcha:recaptcha:18.4.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\4ada6758486a6e50ada50e5932f31201\transformed\jetified-recaptcha-18.4.0\AndroidManifest.xml:9:5-98
+19-->[com.google.android.recaptcha:recaptcha:18.4.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\4ada6758486a6e50ada50e5932f31201\transformed\jetified-recaptcha-18.4.0\AndroidManifest.xml:9:22-95
+20
+21    <permission
+21-->[androidx.core:core:1.9.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\37577825e54ac4e787afff2a923654e9\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+22        android:name="com.temzotech.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+22-->[androidx.core:core:1.9.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\37577825e54ac4e787afff2a923654e9\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+23        android:protectionLevel="signature" />
+23-->[androidx.core:core:1.9.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\37577825e54ac4e787afff2a923654e9\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+24
+25    <uses-permission android:name="com.temzotech.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+25-->[androidx.core:core:1.9.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\37577825e54ac4e787afff2a923654e9\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+25-->[androidx.core:core:1.9.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\37577825e54ac4e787afff2a923654e9\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+26
+27    <application
+27-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:8:5-56:19
+28        android:allowBackup="true"
+28-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:9:9-35
+29        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+29-->[androidx.core:core:1.9.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\37577825e54ac4e787afff2a923654e9\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+30        android:dataExtractionRules="@xml/data_extraction_rules"
+30-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:10:9-65
+31        android:debuggable="true"
+32        android:extractNativeLibs="false"
+33        android:fullBackupContent="@xml/backup_rules"
+33-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:11:9-54
+34        android:hardwareAccelerated="false"
+34-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:16:9-44
+35        android:icon="@drawable/logo"
+35-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:12:9-38
+36        android:label="@string/app_name"
+36-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:13:9-41
+37        android:roundIcon="@drawable/logo"
+37-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:14:9-43
+38        android:supportsRtl="true"
+38-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:15:9-35
+39        android:testOnly="true"
+40        android:theme="@style/Theme.TTIT" >
+40-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:17:9-42
+41        <activity
+41-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:20:9-28:20
+42            android:name="com.temzotech.SplashActivity"
+42-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:21:13-43
+43            android:exported="true"
+43-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:22:13-36
+44            android:theme="@style/Theme.TTIT" >
+44-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:23:13-46
+45            <intent-filter>
+45-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:24:13-27:29
+46                <action android:name="android.intent.action.MAIN" />
+46-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:25:17-69
+46-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:25:25-66
+47
+48                <category android:name="android.intent.category.LAUNCHER" />
+48-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:26:17-77
+48-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:26:27-74
+49            </intent-filter>
+50        </activity>
+51        <activity
+51-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:30:9-32:40
+52            android:name="com.temzotech.OnboardingActivity"
+52-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:31:13-47
+53            android:exported="false" />
+53-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:32:13-37
+54        <activity
+54-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:34:9-36:40
+55            android:name="com.temzotech.AuthActivity"
+55-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:35:13-41
+56            android:exported="false" />
+56-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:36:13-37
+57        <activity
+57-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:38:9-40:40
+58            android:name="com.temzotech.MainActivity"
+58-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:39:13-41
+59            android:exported="false" />
+59-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:40:13-37
+60        <activity
+60-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:42:9-44:40
+61            android:name="com.temzotech.ServiceDetailActivity"
+61-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:43:13-50
+62            android:exported="false" />
+62-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:44:13-37
+63        <activity
+63-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:46:9-49:58
+64            android:name="com.temzotech.ServicesActivity"
+64-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:47:13-45
+65            android:exported="false"
+65-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:48:13-37
+66            android:parentActivityName="com.temzotech.MainActivity" />
+66-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:49:13-55
+67        <activity
+67-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:51:9-54:58
+68            android:name="com.temzotech.ContactUsActivity"
+68-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:52:13-46
+69            android:exported="true"
+69-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:53:13-36
+70            android:parentActivityName="com.temzotech.MainActivity" />
+70-->F:\ANDROID APPS\app\app\src\main\AndroidManifest.xml:54:13-55
+71        <activity
+71-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:29:9-46:20
+72            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
+72-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:30:13-80
+73            android:excludeFromRecents="true"
+73-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:31:13-46
+74            android:exported="true"
+74-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:32:13-36
+75            android:launchMode="singleTask"
+75-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:33:13-44
+76            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+76-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:34:13-72
+77            <intent-filter>
+77-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:35:13-45:29
+78                <action android:name="android.intent.action.VIEW" />
+78-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:36:17-69
+78-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:36:25-66
+79
+80                <category android:name="android.intent.category.DEFAULT" />
+80-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:38:17-76
+80-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:38:27-73
+81                <category android:name="android.intent.category.BROWSABLE" />
+81-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:39:17-78
+81-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:39:27-75
+82
+83                <data
+83-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:41:17-44:51
+84                    android:host="firebase.auth"
+84-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:42:21-49
+85                    android:path="/"
+85-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:43:21-37
+86                    android:scheme="genericidp" />
+86-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:44:21-48
+87            </intent-filter>
+88        </activity>
+89        <activity
+89-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:47:9-64:20
+90            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
+90-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:48:13-79
+91            android:excludeFromRecents="true"
+91-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:49:13-46
+92            android:exported="true"
+92-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:50:13-36
+93            android:launchMode="singleTask"
+93-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:51:13-44
+94            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+94-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:52:13-72
+95            <intent-filter>
+95-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:53:13-63:29
+96                <action android:name="android.intent.action.VIEW" />
+96-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:36:17-69
+96-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:36:25-66
+97
+98                <category android:name="android.intent.category.DEFAULT" />
+98-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:38:17-76
+98-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:38:27-73
+99                <category android:name="android.intent.category.BROWSABLE" />
+99-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:39:17-78
+99-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:39:27-75
+100
+101                <data
+101-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:41:17-44:51
+102                    android:host="firebase.auth"
+102-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:42:21-49
+103                    android:path="/"
+103-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:43:21-37
+104                    android:scheme="recaptcha" />
+104-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:44:21-48
+105            </intent-filter>
+106        </activity>
+107
+108        <service
+108-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:66:9-72:19
+109            android:name="com.google.firebase.components.ComponentDiscoveryService"
+109-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:67:13-84
+110            android:directBootAware="true"
+110-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:32:13-43
+111            android:exported="false" >
+111-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:68:13-37
+112            <meta-data
+112-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:69:13-71:85
+113                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
+113-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:70:17-109
+114                android:value="com.google.firebase.components.ComponentRegistrar" />
+114-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\771d32b88eab2b77853301df0cec682f\transformed\jetified-firebase-auth-23.0.0\AndroidManifest.xml:71:17-82
+115            <meta-data
+115-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:37:13-39:85
+116                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+116-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:38:17-139
+117                android:value="com.google.firebase.components.ComponentRegistrar" />
+117-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:39:17-82
+118            <meta-data
+118-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\8451417c1d902ac10ee7f6a29fbbff63\transformed\jetified-firebase-installations-18.0.0\AndroidManifest.xml:15:13-17:85
+119                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+119-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\8451417c1d902ac10ee7f6a29fbbff63\transformed\jetified-firebase-installations-18.0.0\AndroidManifest.xml:16:17-130
+120                android:value="com.google.firebase.components.ComponentRegistrar" />
+120-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\8451417c1d902ac10ee7f6a29fbbff63\transformed\jetified-firebase-installations-18.0.0\AndroidManifest.xml:17:17-82
+121            <meta-data
+121-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\8451417c1d902ac10ee7f6a29fbbff63\transformed\jetified-firebase-installations-18.0.0\AndroidManifest.xml:18:13-20:85
+122                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+122-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\8451417c1d902ac10ee7f6a29fbbff63\transformed\jetified-firebase-installations-18.0.0\AndroidManifest.xml:19:17-127
+123                android:value="com.google.firebase.components.ComponentRegistrar" />
+123-->[com.google.firebase:firebase-installations:18.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\8451417c1d902ac10ee7f6a29fbbff63\transformed\jetified-firebase-installations-18.0.0\AndroidManifest.xml:20:17-82
+124            <meta-data
+124-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\2f18cddadf88f9aaee2a917d31a6f9b4\transformed\jetified-firebase-common-ktx-21.0.0\AndroidManifest.xml:12:13-14:85
+125                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+125-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\2f18cddadf88f9aaee2a917d31a6f9b4\transformed\jetified-firebase-common-ktx-21.0.0\AndroidManifest.xml:13:17-116
+126                android:value="com.google.firebase.components.ComponentRegistrar" />
+126-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\2f18cddadf88f9aaee2a917d31a6f9b4\transformed\jetified-firebase-common-ktx-21.0.0\AndroidManifest.xml:14:17-82
+127            <meta-data
+127-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:35:13-37:85
+128                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+128-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:36:17-109
+129                android:value="com.google.firebase.components.ComponentRegistrar" />
+129-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:37:17-82
+130        </service>
+131
+132        <property
+132-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:30:9-32:61
+133            android:name="android.adservices.AD_SERVICES_CONFIG"
+133-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:31:13-65
+134            android:resource="@xml/ga_ad_services_config" />
+134-->[com.google.android.gms:play-services-measurement-api:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\9e5bf0d15eb77e1a284c7271920915e5\transformed\jetified-play-services-measurement-api-22.0.1\AndroidManifest.xml:32:13-58
+135
+136        <provider
+136-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:23:9-28:39
+137            android:name="com.google.firebase.provider.FirebaseInitProvider"
+137-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:24:13-77
+138            android:authorities="com.temzotech.firebaseinitprovider"
+138-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:25:13-72
+139            android:directBootAware="true"
+139-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:26:13-43
+140            android:exported="false"
+140-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:27:13-37
+141            android:initOrder="100" />
+141-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\11a542ca78a81a596546876ccae42aa9\transformed\jetified-firebase-common-21.0.0\AndroidManifest.xml:28:13-36
+142
+143        <receiver
+143-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:29:9-33:20
+144            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+144-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:30:13-85
+145            android:enabled="true"
+145-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:31:13-35
+146            android:exported="false" >
+146-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:32:13-37
+147        </receiver>
+148
+149        <service
+149-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:35:9-38:40
+150            android:name="com.google.android.gms.measurement.AppMeasurementService"
+150-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:36:13-84
+151            android:enabled="true"
+151-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:37:13-35
+152            android:exported="false" />
+152-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:38:13-37
+153        <service
+153-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:39:9-43:72
+154            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+154-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:40:13-87
+155            android:enabled="true"
+155-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:41:13-35
+156            android:exported="false"
+156-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:42:13-37
+157            android:permission="android.permission.BIND_JOB_SERVICE" />
+157-->[com.google.android.gms:play-services-measurement:22.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\d3f7fb7693a29b1908e7009284dbbd3a\transformed\jetified-play-services-measurement-22.0.1\AndroidManifest.xml:43:13-69
+158        <service
+158-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:24:9-32:19
+159            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+159-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:25:13-94
+160            android:enabled="true"
+160-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:26:13-35
+161            android:exported="false" >
+161-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:27:13-37
+162            <meta-data
+162-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:29:13-31:104
+163                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+163-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:30:17-76
+164                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+164-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:31:17-101
+165        </service>
+166
+167        <activity
+167-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:34:9-41:20
+168            android:name="androidx.credentials.playservices.HiddenActivity"
+168-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:35:13-76
+169            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+169-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:36:13-87
+170            android:enabled="true"
+170-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:37:13-35
+171            android:exported="false"
+171-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:38:13-37
+172            android:fitsSystemWindows="true"
+172-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:39:13-45
+173            android:theme="@style/Theme.Hidden" >
+173-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5f27241cee686e163fa9eb4dba07bd9e\transformed\jetified-credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:40:13-48
+174        </activity>
+175        <activity
+175-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:23:9-27:75
+176            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+176-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:24:13-93
+177            android:excludeFromRecents="true"
+177-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:25:13-46
+178            android:exported="false"
+178-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:26:13-37
+179            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+179-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:27:13-72
+180        <!--
+181            Service handling Google Sign-In user revocation. For apps that do not integrate with
+182            Google Sign-In, this service will never be started.
+183        -->
+184        <service
+184-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:33:9-37:51
+185            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+185-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:34:13-89
+186            android:exported="true"
+186-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:35:13-36
+187            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+187-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:36:13-107
+188            android:visibleToInstantApps="true" />
+188-->[com.google.android.gms:play-services-auth:20.7.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\c11cee5f50c53f0b512f0aebd140a29a\transformed\jetified-play-services-auth-20.7.0\AndroidManifest.xml:37:13-48
+189
+190        <activity
+190-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5d9e85a31de2bc7ebe3799d5f626f218\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:20:9-22:45
+191            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+191-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5d9e85a31de2bc7ebe3799d5f626f218\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:20:19-85
+192            android:exported="false"
+192-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5d9e85a31de2bc7ebe3799d5f626f218\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:22:19-43
+193            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+193-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\5d9e85a31de2bc7ebe3799d5f626f218\transformed\jetified-play-services-base-18.0.1\AndroidManifest.xml:21:19-78
+194
+195        <provider
+195-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b48ca90d04ea19a325c991dc50b3ac9c\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+196            android:name="androidx.startup.InitializationProvider"
+196-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b48ca90d04ea19a325c991dc50b3ac9c\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+197            android:authorities="com.temzotech.androidx-startup"
+197-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b48ca90d04ea19a325c991dc50b3ac9c\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+198            android:exported="false" >
+198-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b48ca90d04ea19a325c991dc50b3ac9c\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+199            <meta-data
+199-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b48ca90d04ea19a325c991dc50b3ac9c\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+200                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+200-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b48ca90d04ea19a325c991dc50b3ac9c\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+201                android:value="androidx.startup" />
+201-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b48ca90d04ea19a325c991dc50b3ac9c\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+202            <meta-data
+202-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\7e89aa6b0ec5e740f8c622023f55829a\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+203                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+203-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\7e89aa6b0ec5e740f8c622023f55829a\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+204                android:value="androidx.startup" />
+204-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Temzo Tech\.gradle\caches\transforms-3\7e89aa6b0ec5e740f8c622023f55829a\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+205            <meta-data
+205-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+206                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+206-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+207                android:value="androidx.startup" />
+207-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+208        </provider>
+209
+210        <uses-library
+210-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Temzo Tech\.gradle\caches\transforms-3\3c6d6670ddbb0801f97276e13b4c2387\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:23:9-25:40
+211            android:name="android.ext.adservices"
+211-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Temzo Tech\.gradle\caches\transforms-3\3c6d6670ddbb0801f97276e13b4c2387\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:24:13-50
+212            android:required="false" />
+212-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Temzo Tech\.gradle\caches\transforms-3\3c6d6670ddbb0801f97276e13b4c2387\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:25:13-37
+213
+214        <meta-data
+214-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b2ffbd418805c87454f31c08ead07942\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:21:9-23:69
+215            android:name="com.google.android.gms.version"
+215-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b2ffbd418805c87454f31c08ead07942\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:22:13-58
+216            android:value="@integer/google_play_services_version" />
+216-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\b2ffbd418805c87454f31c08ead07942\transformed\jetified-play-services-basement-18.3.0\AndroidManifest.xml:23:13-66
+217
+218        <provider
+218-->[com.squareup.picasso:picasso:2.71828] C:\Users\Temzo Tech\.gradle\caches\transforms-3\ae032bf03a6a8100d62eccf9f320647e\transformed\jetified-picasso-2.71828\AndroidManifest.xml:8:9-11:40
+219            android:name="com.squareup.picasso.PicassoProvider"
+219-->[com.squareup.picasso:picasso:2.71828] C:\Users\Temzo Tech\.gradle\caches\transforms-3\ae032bf03a6a8100d62eccf9f320647e\transformed\jetified-picasso-2.71828\AndroidManifest.xml:9:13-64
+220            android:authorities="com.temzotech.com.squareup.picasso"
+220-->[com.squareup.picasso:picasso:2.71828] C:\Users\Temzo Tech\.gradle\caches\transforms-3\ae032bf03a6a8100d62eccf9f320647e\transformed\jetified-picasso-2.71828\AndroidManifest.xml:10:13-72
+221            android:exported="false" />
+221-->[com.squareup.picasso:picasso:2.71828] C:\Users\Temzo Tech\.gradle\caches\transforms-3\ae032bf03a6a8100d62eccf9f320647e\transformed\jetified-picasso-2.71828\AndroidManifest.xml:11:13-37
+222
+223        <receiver
+223-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+224            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+224-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+225            android:directBootAware="false"
+225-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+226            android:enabled="true"
+226-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+227            android:exported="true"
+227-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+228            android:permission="android.permission.DUMP" >
+228-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+229            <intent-filter>
+229-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+230                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+230-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+230-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+231            </intent-filter>
+232            <intent-filter>
+232-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+233                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+233-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+233-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+234            </intent-filter>
+235            <intent-filter>
+235-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+236                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+236-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+236-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+237            </intent-filter>
+238            <intent-filter>
+238-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+239                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+239-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+239-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Temzo Tech\.gradle\caches\transforms-3\df21ca52a79a2b504829321be3ce0191\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+240            </intent-filter>
+241        </receiver>
+242    </application>
+243
+244</manifest>
