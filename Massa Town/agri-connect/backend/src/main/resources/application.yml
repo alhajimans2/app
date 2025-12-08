@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: agri-connect-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/agri_connect?useSSL=${DB_USE_SSL:false}&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: harvest
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        'format_sql': true
+    show-sql: false
+  sql:
+    init:
+      mode: never
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+jwt:
+  secret: ${JWT_SECRET:AgriConnect2025SecureJWTSecretKeyForProductionUseOnly1234567890}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+twilio:
+  account-sid: ${TWILIO_ACCOUNT_SID:}
+  auth-token: ${TWILIO_AUTH_TOKEN:}
+  phone-number: ${TWILIO_PHONE_NUMBER:}
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    "com.agriconnect": ${LOG_LEVEL_APP:DEBUG}
+    "org.springframework.web": INFO
+    "org.springframework.security": INFO
+
+
+
+# logging:
+#   level:
+#     root: INFO
+#     com.agriconnect: DEBUG
+
+
