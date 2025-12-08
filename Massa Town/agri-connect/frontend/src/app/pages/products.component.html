@@ -1,0 +1,150 @@
+<div class="container my-5">
+  <div class="row mb-5">
+    <div class="col-md-8">
+      <h1 class="mb-4">Product Catalog</h1>
+      
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="card p-4 mb-4">
+        <div class="row g-3">
+          <!-- Search Bar -->
+          <div class="col-md-6">
+            <input type="text" class="form-control form-control-lg" 
+                   placeholder="Search products..." [(ngModel)]="searchKeyword" 
+                   (keyup)="onSearch()">
+          </div>
+
+          <!-- Category Filter -->
+          <div class="col-md-3">
+            <select class="form-select form-select-lg" [(ngModel)]="selectedCategory" 
+                    (change)="filterByCategory()">
+              <option *ngFor="let category of categories" [value]="category">
+                {{ category }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Sorting -->
+          <div class="col-md-3">
+            <select class="form-select form-select-lg" [(ngModel)]="sortBy" 
+                    (change)="sortProducts()">
+              <option value="newest">Newest First</option>
+              <option value="priceLow">Price: Low to High</option>
+              <option value="priceHigh">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="row" *ngIf="!loading && filteredProducts.length > 0">
+        <div class="col-md-6 mb-4" *ngFor="let product of filteredProducts">
+          <div class="card h-100 shadow-sm">
+            <img [src]="product.imageUrl || 'assets/placeholder.png'" 
+                 class="card-img-top" style="height: 250px; object-fit: cover;" 
+                 alt="{{ product.name }}">
+            
+            <div class="card-body">
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text text-muted small">{{ product.description | slice:0:80 }}...</p>
+              
+              <!-- Rating -->
+              <div class="mb-3">
+                <small class="text-warning">
+                  <i class="bi bi-star-fill"></i> {{ product.rating || 0 }}/5 
+                  ({{ product.totalReviews || 0 }} reviews)
+                </small>
+              </div>
+
+              <!-- Farmer Info -->
+              <div class="mb-3">
+                <small class="text-muted">
+                  <i class="bi bi-person"></i> {{ product.farmer?.firstName }} {{ product.farmer?.lastName }}
+                </small><br>
+                <small class="text-muted">
+                  <i class="bi bi-geo-alt"></i> {{ product.farmer?.location }}
+                </small>
+              </div>
+            </div>
+
+            <div class="card-footer bg-white">
+              <div class="row align-items-center">
+                <div class="col-6">
+                  <span class="h5 text-success mb-0">{{ product.price | number:'1.2-2' }} Le</span><br>
+                  <small class="text-muted">per {{ product.unit }}</small>
+                </div>
+                <div class="col-6 text-end">
+                  <button class="btn btn-success btn-sm" 
+                          [routerLink]="['/product', product.id]">
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Products Message -->
+      <div *ngIf="!loading && filteredProducts.length === 0" class="alert alert-info text-center py-5">
+        <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+        <h5>No products found</h5>
+        <p class="text-muted">Try adjusting your search or filters</p>
+      </div>
+    </div>
+
+    <!-- Sidebar Filters -->
+    <div class="col-md-4">
+      <div class="card sticky-top" style="top: 20px;">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">Advanced Filters</h5>
+        </div>
+        <div class="card-body">
+          <!-- Price Range -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">Price Range</label>
+            <div class="d-flex gap-2">
+              <input type="number" class="form-control" placeholder="Min" 
+                     [(ngModel)]="priceRange.min" (change)="applyFilters()">
+              <input type="number" class="form-control" placeholder="Max" 
+                     [(ngModel)]="priceRange.max" (change)="applyFilters()">
+            </div>
+          </div>
+
+          <!-- Availability -->
+          <div class="mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="availableOnly" 
+                     [(ngModel)]="availableOnly" (change)="applyFilters()">
+              <label class="form-check-label" for="availableOnly">
+                Available only
+              </label>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">Location</label>
+            <input type="text" class="form-control" placeholder="Enter location" 
+                   [(ngModel)]="selectedLocation" (change)="applyFilters()">
+          </div>
+
+          <!-- Clear Filters -->
+          <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+            Clear All Filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

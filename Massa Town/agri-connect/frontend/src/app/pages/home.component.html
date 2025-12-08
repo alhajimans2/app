@@ -1,0 +1,117 @@
+<div class="container-fluid">
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1>Welcome to Agri-Connect</h1>
+        <p>Connecting Farmers with Markets. Empowering Communities. Growing Together.</p>
+        <div class="d-flex gap-3">
+          <button class="btn btn-success btn-lg" routerLink="/register">Get Started</button>
+          <button class="btn btn-outline-light btn-lg" routerLink="/products">Browse Products</button>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="assets/hero-image.png" alt="Agri-Connect" class="img-fluid">
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <section class="py-5 feature-section">
+    <h2 class="text-center mb-5">Why Choose Agri-Connect?</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="feature-card text-center p-4">
+          <i class="bi bi-person-check fs-1 text-success mb-3"></i>
+          <h5>Direct Market Access</h5>
+          <p>Connect directly with buyers without intermediaries and get fair prices for your produce.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-card text-center p-4">
+          <i class="bi bi-phone fs-1 text-success mb-3"></i>
+          <h5>SMS Notifications</h5>
+          <p>Receive instant updates about orders and deliveries via SMS even with limited internet.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-card text-center p-4">
+          <i class="bi bi-bar-chart fs-1 text-success mb-3"></i>
+          <h5>Business Analytics</h5>
+          <p>Track sales, manage inventory, and grow your farming business with real data insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="py-5 bg-light product-section">
+    <h2 class="text-center mb-5">Featured Products</h2>
+
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-success" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && errorMessage" class="alert alert-danger text-center mx-auto" style="max-width: 480px;">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!loading && !errorMessage && featuredProducts.length === 0" class="text-center text-muted pb-4">
+      No featured products available right now. Please check back later.
+    </div>
+
+    <div class="row" *ngIf="!loading && featuredProducts.length > 0">
+      <div class="col-md-3 mb-4" *ngFor="let product of featuredProducts">
+        <div class="card h-100">
+          <img [src]="product.imageUrl || 'assets/placeholder.png'" class="card-img-top" alt="{{ product.name }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text text-muted">{{ product.description | slice:0:100 }}...</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 mb-0 text-success">{{ product.price }} Le</span>
+              <span class="badge bg-info">{{ product.unit }}</span>
+            </div>
+          </div>
+          <div class="card-footer bg-white">
+            <button class="btn btn-success btn-sm w-100" [routerLink]="['/product', product.id]">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-5">
+    <div class="row text-center">
+      <div class="col-md-3 mb-4">
+        <h3 class="text-success fw-bold">500+</h3>
+        <p>Active Farmers</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h3 class="text-success fw-bold">2000+</h3>
+        <p>Happy Buyers</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h3 class="text-success fw-bold">5000+</h3>
+        <p>Orders Processed</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h3 class="text-success fw-bold">98%</h3>
+        <p>Customer Satisfaction</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-5 bg-success text-white rounded">
+    <div class="text-center">
+      <h2 class="mb-3">Join Our Growing Community</h2>
+      <p class="fs-5 mb-4">Start your journey as a farmer or buyer today. It's free and takes just 2 minutes!</p>
+      <button class="btn btn-light btn-lg" routerLink="/register">Register Now</button>
+    </div>
+  </section>
+</div>

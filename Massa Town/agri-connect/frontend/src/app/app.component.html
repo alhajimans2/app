@@ -1,0 +1,68 @@
+<!-- Minimal header for auth pages with static project text -->
+<div class="bg-dark text-white py-2 px-3 sticky-top" *ngIf="isAuthPage()">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <i class="bi bi-sprout"></i>
+      <strong>Agri-Connect</strong>
+    </div>
+    <div class="small">
+      Digital Marketplace for Local Farmers • Secure sign-in
+    </div>
+  </div>
+  
+  <!-- Optional subline -->
+  <div class="container-fluid small text-muted mt-1">
+    Empowering farmers and buyers across Sierra Leone
+  </div>
+  
+  <!-- Divider line under the banner -->
+  <div class="border-top border-secondary mt-2"></div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow" *ngIf="!isAuthPage()">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/">
+      <i class="bi bi-sprout me-2"></i>Agri-Connect
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0" *ngIf="showPublicNav()">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about">About</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav mb-2 mb-lg-0" *ngIf="showPublicNav()">
+        <li class="nav-item d-flex align-items-center me-2">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link btn btn-success text-white" routerLink="/login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+        </li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link btn btn-primary text-white" routerLink="/register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container-fluid">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="bg-dark text-white text-center py-4 mt-5">
+  <p>&copy; 2025 Agri-Connect. All rights reserved. Empowering Farmers in Sierra Leone.</p>
+</footer>

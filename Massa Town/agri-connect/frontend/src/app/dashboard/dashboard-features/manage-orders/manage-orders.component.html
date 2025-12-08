@@ -1,0 +1,81 @@
+<div class="container mt-4">
+  <div class="card-advanced">
+    <div class="card-body">
+      <h2 class="card-title"><i class="bi bi-box-seam"></i> Manage Orders</h2>
+      <p class="card-text">View and manage your {{ currentUser?.userType === 'BUYER' ? 'purchase' : 'seller' }} orders.</p>
+
+      <div *ngIf="successMessage" class="alert alert-success mt-3">
+        {{ successMessage }}
+      </div>
+      <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="loading" class="text-center mt-4">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Loading orders...</span>
+        </div>
+        <p class="mt-2">Loading orders...</p>
+      </div>
+
+      <div *ngIf="!loading && orders.length === 0" class="alert alert-info mt-4">
+        No orders found.
+      </div>
+
+      <div *ngIf="!loading && orders.length > 0" class="table-responsive mt-4">
+        <table class="table table-hover table-striped">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Product</th>
+              <th *ngIf="currentUser?.userType === 'FARMER' || currentUser?.userType === 'ADMIN'">Buyer</th>
+              <th *ngIf="currentUser?.userType === 'BUYER'">Seller</th>
+              <th>Quantity</th>
+              <th>Total Price</th>
+              <th>Order Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of orders">
+              <td>#{{ order.id }}</td>
+              <td>{{ order.productName }}</td>
+              <td *ngIf="currentUser?.userType === 'FARMER' || currentUser?.userType === 'ADMIN'">{{ order.buyerName }}</td>
+              <td *ngIf="currentUser?.userType === 'BUYER'">{{ order.sellerName }}</td>
+              <td>{{ order.quantity }}</td>
+              <td>${{ order.totalPrice | number:'1.2-2' }}</td>
+              <td>{{ order.orderDate | date:'shortDate' }}</td>
+              <td>
+                <span class="badge"
+                  [class.bg-info]="order.status === 'PENDING'"
+                  [class.bg-primary]="order.status === 'CONFIRMED'"
+                  [class.bg-warning]="order.status === 'SHIPPED'"
+                  [class.bg-success]="order.status === 'DELIVERED'"
+                  [class.bg-danger]="order.status === 'CANCELLED'">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>
+                <div class="btn-group" role="group" *ngIf="currentUser?.userType === 'FARMER' || currentUser?.userType === 'ADMIN'">
+                  <button class="btn btn-sm btn-outline-primary" (click)="updateStatus(order.id, 'CONFIRMED')" [disabled]="order.status === 'CONFIRMED' || order.status === 'DELIVERED' || order.status === 'CANCELLED'">
+                    Confirm
+                  </button>
+                  <button class="btn btn-sm btn-outline-info" (click)="updateStatus(order.id, 'SHIPPED')" [disabled]="order.status === 'PENDING' || order.status === 'DELIVERED' || order.status === 'CANCELLED'">
+                    Ship
+                  </button>
+                  <button class="btn btn-sm btn-outline-success" (click)="updateStatus(order.id, 'DELIVERED')" [disabled]="order.status === 'PENDING' || order.status === 'SHIPPED' || order.status === 'DELIVERED' || order.status === 'CANCELLED'">
+                    Deliver
+                  </button>
+                </div>
+                <button class="btn btn-sm btn-outline-danger ms-2" (click)="cancelOrder(order.id)" [disabled]="order.status === 'DELIVERED' || order.status === 'CANCELLED'">
+                  Cancel
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,259 @@
+<div class="dashboard-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2 class="app-name">Agri-Connect</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="bi bi-grid-1x2-fill"></i>Overview</a></li>
+        <li *ngIf="canAccess('ADD_PRODUCT')"><a (click)="onAddProduct()" routerLinkActive="active" title="Add a new product"><i class="bi bi-plus-circle-fill"></i>Add Product</a></li>
+        <li *ngIf="canAccess('MANAGE_ORDERS')"><a (click)="onManageOrders()" routerLinkActive="active" title="View and manage orders"><i class="bi bi-card-checklist"></i>Manage Orders <span class="badge bg-warning ms-2" *ngIf="stats?.pendingOrders">{{ stats?.pendingOrders }}</span></a></li>
+        <li *ngIf="canAccess('MESSAGES')"><a (click)="onViewMessages()" routerLinkActive="active" title="View messages"><i class="bi bi-chat-dots-fill"></i>Messages</a></li>
+        <li *ngIf="canAccess('PROFILE')"><a (click)="onUserProfile()" routerLinkActive="active" title="Your profile"><i class="bi bi-person-fill"></i>Profile</a></li>
+        <li *ngIf="canAccess('PRODUCT_LIST')"><a (click)="onProductList()" routerLinkActive="active" title="Browse all products"><i class="bi bi-list-check"></i>Product List <span class="badge bg-info ms-2" *ngIf="stats?.totalProducts">{{ stats?.totalProducts }}</span></a></li>
+        <li *ngIf="canAccess('SUPPORT')"><a (click)="onSupport()" routerLinkActive="active" title="Support options"><i class="bi bi-question-circle-fill"></i>Support</a></li>
+        
+        <!-- Admin Console -->
+        <li class="mt-3 text-uppercase small text-muted" *ngIf="isAdmin()">Admin Console</li>
+        <li *ngIf="isAdmin()"><a routerLink="/dashboard/admin/users" routerLinkActive="active" aria-label="Manage users"><i class="bi bi-people"></i>Users</a></li>
+        <li *ngIf="isAdmin()"><a routerLink="/dashboard/admin/roles" routerLinkActive="active" aria-label="Manage roles and permissions"><i class="bi bi-shield-lock"></i>Roles & Permissions</a></li>
+        <li *ngIf="isAdmin()"><a routerLink="/dashboard/admin/reports" routerLinkActive="active" aria-label="View reports"><i class="bi bi-graph-up-arrow"></i>Reports</a></li>
+        <li *ngIf="isAdmin()"><a routerLink="/dashboard/admin/settings" routerLinkActive="active" aria-label="Platform settings"><i class="bi bi-gear"></i>Settings</a></li>
+        <li *ngIf="isAdmin()"><a routerLink="/dashboard/admin/audit-logs" routerLinkActive="active" aria-label="Audit logs"><i class="bi bi-clipboard-check"></i>Audit Logs</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-danger w-100" (click)="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="main-header modern-header">
+      <div class="header-left">
+        <h1 class="page-title">{{ getPageTitle() }}</h1>
+        <p class="subtitle">A quick overview of your marketplace performance</p>
+      </div>
+      <div class="header-actions d-flex align-items-center gap-2 flex-wrap">
+        <div class="date-display me-2">Today: {{ currentDate | date:'fullDate' }}</div>
+        <select class="form-select w-auto" [ngModel]="salesDays" (ngModelChange)="onSalesDaysChange($event)">
+          <option [ngValue]="7">Last 7 days</option>
+          <option [ngValue]="30">Last 30 days</option>
+          <option [ngValue]="90">Last 90 days</option>
+        </select>
+        <div class="form-check form-switch ms-2">
+          <input class="form-check-input" type="checkbox" id="mockSwitch" [ngModel]="forceMock" (ngModelChange)="onToggleMock()">
+          <label class="form-check-label" for="mockSwitch">Mock Data</label>
+        </div>
+        <button class="btn btn-outline-info ms-2" (click)="onRefreshData()" title="Refresh data from backend" aria-label="Refresh data from backend"><i class="bi bi-arrow-clockwise me-2"></i>Refresh</button>
+        <button *ngIf="canAccess('ADD_PRODUCT')" class="btn btn-primary ms-2" (click)="onAddProduct()" title="Add a new product" aria-label="Add a new product"><i class="bi bi-plus-lg me-2"></i>Add Product</button>
+        <button *ngIf="canAccess('MANAGE_ORDERS')" class="btn btn-outline-secondary" (click)="onManageOrders()" title="View and manage orders" aria-label="View and manage orders"><i class="bi bi-card-checklist me-2"></i>Manage Orders</button>
+      </div>
+    </header>
+
+    <section class="dashboard-overview" *ngIf="isRootDashboard()">
+      <!-- Loading State -->
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div *ngIf="!loading && stats" class="container-fluid">
+        <!-- KPI Row (Modern Cards) -->
+        <div class="kpi-grid">
+          <div class="kpi-card gradient-primary">
+            <div class="kpi-top">
+              <div class="kpi-icon"><i class="bi bi-currency-dollar"></i></div>
+              <span class="kpi-label">Total Sales</span>
+            </div>
+            <div class="kpi-value">{{ formatCurrency(stats.totalSales || 0) }}</div>
+            <div class="kpi-sub">Avg Order: {{ formatCurrency(stats.averageOrderValue || 0) }}</div>
+          </div>
+          <div class="kpi-card gradient-warning">
+            <div class="kpi-top">
+              <div class="kpi-icon"><i class="bi bi-box-seam"></i></div>
+              <span class="kpi-label">Total Orders</span>
+            </div>
+            <div class="kpi-value">{{ stats.totalOrders || 0 }}</div>
+            <div class="kpi-sub">Pending {{ stats.pendingOrders || 0 }} • Delivered {{ stats.deliveredOrders || 0 }}</div>
+          </div>
+          <div class="kpi-card gradient-success" *ngIf="stats.totalProducts !== null && stats.totalProducts !== undefined">
+            <div class="kpi-top">
+              <div class="kpi-icon"><i class="bi bi-bag-check"></i></div>
+              <span class="kpi-label">Products</span>
+            </div>
+            <div class="kpi-value">{{ stats.totalProducts || 0 }}</div>
+            <div class="kpi-sub">Available {{ stats.availableProducts || 0 }}</div>
+          </div>
+          <div class="kpi-card gradient-info" *ngIf="stats.newCustomers !== null && stats.newCustomers !== undefined">
+            <div class="kpi-top">
+              <div class="kpi-icon"><i class="bi bi-people"></i></div>
+              <span class="kpi-label">New Customers</span>
+            </div>
+            <div class="kpi-value">{{ stats.newCustomers || 0 }}</div>
+            <div class="kpi-sub">This period</div>
+          </div>
+        </div>
+
+        <!-- Order Status Cards -->
+        <div class="status-grid">
+          <div class="status-card-modern" *ngFor="let status of ['PENDING','CONFIRMED','SHIPPED','DELIVERED','CANCELLED']">
+            <div class="status-head">
+              <span class="badge bg-{{ getStatusColor(status) }}">{{ status }}</span>
+              <strong>{{ stats.ordersByStatus[status] || 0 }}</strong>
+            </div>
+            <div class="status-progress">
+              <div class="status-fill bg-{{ getStatusColor(status) }}" [style.width.%]="percentOf(stats.ordersByStatus[status] || 0, getMaxValueFromObj(stats.ordersByStatus))"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts and Activity Row -->
+        <div class="row g-3 mb-4">
+          <!-- Sales Chart -->
+          <div class="col-lg-8">
+            <div class="card-feature charts-card-revamp glass-card">
+              <div class="card-body">
+                <h5 class="card-title-revamp mb-3">
+                  <i class="bi bi-graph-up me-2"></i>Sales Trend
+                </h5>
+                <div class="echart" *ngIf="salesChartOptions">
+                  <div #salesChartRef class="echart"></div>
+                </div>
+                <div class="chart-total mt-3 text-center">
+                  <strong>Total: {{ formatCurrency((salesChartData?.total) || 0) }}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="col-lg-4">
+            <div class="card-feature activity-card-revamp glass-card">
+              <div class="card-body">
+                <h5 class="card-title-revamp mb-4">
+                  <i class="bi bi-activity me-2"></i>Recent Activity
+                </h5>
+                <div class="activity-list" *ngIf="recentActivity.length > 0">
+                  <div *ngFor="let activity of recentActivity" class="activity-item">
+                    <i class="bi bi-circle-fill activity-dot"></i>
+                    <div class="activity-content">
+                      <p class="mb-0">{{ activity.message }}</p>
+                      <small class="text-muted">{{ activity.timestamp | date:'short' }}</small>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="recentActivity.length === 0" class="text-center text-muted py-3">
+                  No recent activity
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products and Orders Charts Row -->
+        <div class="row g-3 mb-4">
+          <!-- Products by Category -->
+          <div class="col-lg-6" *ngIf="productsChartData && productsChartData.labels.length > 0">
+            <div class="card-feature charts-card-revamp glass-card">
+              <div class="card-body">
+                <h5 class="card-title-revamp mb-4">
+                  <i class="bi bi-pie-chart me-2"></i>Products by Category
+                </h5>
+                <div *ngIf="productsChartOptions" class="echart">
+                  <div #productsChartRef class="echart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders by Status -->
+          <div class="col-lg-6" *ngIf="ordersChartData && ordersChartData.labels.length > 0">
+            <div class="card-feature charts-card-revamp glass-card">
+              <div class="card-body">
+                <h5 class="card-title-revamp mb-4">
+                  <i class="bi bi-bar-chart me-2"></i>Orders by Status
+                </h5>
+                <div *ngIf="ordersChartOptions" class="echart">
+                  <div #ordersChartRef class="echart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Products and Recent Orders -->
+        <div class="row g-3">
+          <!-- Top Products -->
+          <div class="col-lg-6" *ngIf="stats.topProducts && stats.topProducts.length > 0">
+            <div class="card-feature">
+              <div class="card-body">
+                <h5 class="card-title-revamp mb-4">
+                  <i class="bi bi-star-fill me-2"></i>Top Products
+                </h5>
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Rating</th>
+                        <th>Price</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let product of stats.topProducts">
+                        <td>{{ product.name }}</td>
+                        <td><span class="badge bg-secondary">{{ product.category }}</span></td>
+                        <td>
+                          <i class="bi bi-star-fill text-warning"></i> {{ product.rating }}
+                          <small class="text-muted">({{ product.totalReviews }} reviews)</small>
+                        </td>
+                        <td>{{ formatCurrency(product.price) }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders -->
+          <div class="col-lg-6" *ngIf="stats.recentOrders && stats.recentOrders.length > 0">
+            <div class="card-feature">
+              <div class="card-body">
+                <h5 class="card-title-revamp mb-4">
+                  <i class="bi bi-clock-history me-2"></i>Recent Orders
+                </h5>
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>Order #</th>
+                        <th>Product</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let order of stats.recentOrders">
+                        <td>{{ order.orderNumber }}</td>
+                        <td>{{ order.productName }}</td>
+                        <td><span class="badge bg-{{ getStatusColor(order.status) }}">{{ order.status }}</span></td>
+                        <td>{{ formatCurrency(order.totalAmount) }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <router-outlet></router-outlet>
+
+  </main>
+</div>

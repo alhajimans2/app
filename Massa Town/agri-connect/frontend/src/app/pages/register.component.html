@@ -1,0 +1,149 @@
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-6 offset-md-3">
+      <div class="card shadow-lg">
+        <div class="card-body p-5">
+          <h2 class="text-center mb-4 text-success fw-bold">Create Account</h2>
+          
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            {{ errorMessage }}
+            <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+          </div>
+
+          <!-- Success Message -->
+          <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-2"></i>
+            {{ successMessage }}
+          </div>
+          
+          <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+            <!-- User Type Selection -->
+            <div class="mb-4">
+              <label class="form-label fw-bold">I am a:</label>
+              <div class="d-flex gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="userType" 
+                         value="FARMER" formControlName="userType" id="farmer">
+                  <label class="form-check-label" for="farmer">
+                    <i class="bi bi-tree me-2"></i>Farmer
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="userType" 
+                         value="BUYER" formControlName="userType" id="buyer">
+                  <label class="form-check-label" for="buyer">
+                    <i class="bi bi-cart me-2"></i>Buyer
+                  </label>
+                </div>
+              </div>
+              <div *ngIf="registrationForm.get('userType')?.invalid && 
+                          registrationForm.get('userType')?.touched" 
+                   class="alert alert-danger mt-2">
+                Please select your role
+              </div>
+            </div>
+
+            <!-- First Name -->
+            <div class="mb-3">
+              <label for="firstName" class="form-label">First Name</label>
+              <input type="text" class="form-control" id="firstName" 
+                     formControlName="firstName" placeholder="John">
+              <small class="text-danger" 
+                     *ngIf="registrationForm.get('firstName')?.invalid && 
+                             registrationForm.get('firstName')?.touched">
+                First name is required
+              </small>
+            </div>
+
+            <!-- Last Name -->
+            <div class="mb-3">
+              <label for="lastName" class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="lastName" 
+                     formControlName="lastName" placeholder="Doe">
+              <small class="text-danger" 
+                     *ngIf="registrationForm.get('lastName')?.invalid && 
+                             registrationForm.get('lastName')?.touched">
+                Last name is required
+              </small>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="email" 
+                     formControlName="email" placeholder="john@example.com">
+              <small class="text-danger" 
+                     *ngIf="registrationForm.get('email')?.invalid && 
+                             registrationForm.get('email')?.touched">
+                Valid email is required
+              </small>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="mb-3">
+              <label for="phoneNumber" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phoneNumber" 
+                     formControlName="phoneNumber" placeholder="+232...">
+              <small class="text-muted">International format: +232...</small>
+              <small class="text-danger d-block" 
+                     *ngIf="registrationForm.get('phoneNumber')?.invalid && 
+                             registrationForm.get('phoneNumber')?.touched">
+                Valid phone number is required
+              </small>
+            </div>
+
+            <!-- Location -->
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input type="text" class="form-control" id="location" 
+                     formControlName="location" placeholder="Lunsar, Sierra Leone">
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" 
+                     formControlName="password" placeholder="Enter password">
+              <small class="text-muted">Minimum 8 characters</small>
+              <small class="text-danger d-block" 
+                     *ngIf="registrationForm.get('password')?.invalid && 
+                             registrationForm.get('password')?.touched">
+                Password must be at least 8 characters
+              </small>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-4">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" 
+                     formControlName="confirmPassword" placeholder="Re-enter password">
+              <small class="text-danger d-block" 
+                     *ngIf="registrationForm.get('confirmPassword')?.invalid && 
+                             registrationForm.get('confirmPassword')?.touched">
+                Passwords must match
+              </small>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-success btn-lg w-100 mb-3" 
+                    [disabled]="registrationForm.invalid || loading">
+              <span *ngIf="!loading">Create Account</span>
+              <span *ngIf="loading">
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                Creating...
+              </span>
+            </button>
+
+            <!-- Login Link -->
+            <p class="text-center">
+              Already have an account? 
+              <a routerLink="/login" class="text-success fw-bold">Login here</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

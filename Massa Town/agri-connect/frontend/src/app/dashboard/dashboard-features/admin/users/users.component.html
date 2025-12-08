@@ -1,0 +1,44 @@
+<div class="card-feature">
+  <div class="card-body">
+    <h5 class="card-title-revamp mb-3"><i class="bi bi-people me-2"></i>Users</h5>
+    <div class="d-flex gap-2 mb-3">
+      <input class="form-control" type="search" placeholder="Search name, email, role" [(ngModel)]="query" aria-label="Search users">
+      <button class="btn btn-primary" (click)="invite()"><i class="bi bi-person-plus me-2"></i>Invite</button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of filtered">
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              <select class="form-select form-select-sm w-auto" [ngModel]="u.role" (ngModelChange)="setRole(u, $event)">
+                <option value="ADMIN">ADMIN</option>
+                <option value="SELLER">SELLER</option>
+                <option value="BUYER">BUYER</option>
+                <option value="FARMER">FARMER</option>
+              </select>
+            </td>
+            <td>
+              <span class="badge" [class.bg-success]="u.active" [class.bg-secondary]="!u.active">{{ u.active ? 'Active' : 'Inactive' }}</span>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-secondary me-2" (click)="toggleActive(u)">{{ u.active ? 'Deactivate' : 'Activate' }}</button>
+              <button class="btn btn-sm btn-outline-primary" (click)="resetPassword(u)">Reset Password</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

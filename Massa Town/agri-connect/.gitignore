@@ -1,0 +1,99 @@
+# Agri-Connect .gitignore
+
+# Backend
+backend/target/
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/.idea/
+backend/*.iml
+backend/logs/
+backend/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.vscode/
+frontend/debug.log
+frontend/.DS_Store
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+credentials.env
+backend/src/main/resources/credentials.env
+backend/src/main/resources/*.env
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+
+# Build outputs
+dist/
+build/
+*.jar
+*.war
+
+# Database
+*.sql
+*.sqlite
+mysql_data/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Dependencies
+node_modules/
+.gradle/
+.m2/
+
+# Logs
+logs/
+*.log
+**/*.log
+npm-debug.log*
+backend/*.log
+backend/*_out.txt
+backend/*_err.txt
+backend/app*.log
+backend/run*.log
+backend/build*.log
+backend/startup.log
+backend/final_app.log
+backend/test_run.log
+backend/jdbc_out.txt
+backend/dbfix_out.txt
+app*.txt
+api_response.txt
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS specific
+.DS_Store
+Thumbs.db
+.env.local

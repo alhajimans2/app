@@ -1,0 +1,51 @@
+<div class="product-list-container">
+  <div class="header-section">
+    <h2 class="title"><i class="bi bi-boxes me-2"></i>Product Inventory</h2>
+    <div class="actions-row">
+      <div class="search-bar">
+        <input type="text" class="form-control" placeholder="Search products..." [(ngModel)]="searchTerm" (input)="filterProducts()">
+        <i class="bi bi-search search-icon"></i>
+      </div>
+      <button class="btn btn-success add-product-btn" (click)="router.navigate(['/dashboard/add-product'])">
+        <i class="bi bi-plus-circle me-2"></i>Add New Product
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+
+  <div *ngIf="loading" class="loading-indicator">
+    <div class="spinner-border text-success" role="status"></div>
+    <p>Loading products...</p>
+  </div>
+
+  <div *ngIf="!loading && filteredProducts.length === 0" class="no-products-message">
+    <p>No products found in your inventory.</p>
+  </div>
+
+  <div *ngIf="!loading && filteredProducts.length > 0" class="product-grid">
+    <div class="product-card" *ngFor="let product of filteredProducts">
+      <div class="product-image-placeholder"></div>
+      <div class="product-details">
+        <h5 class="product-name">{{ product.name }}</h5>
+        <p class="product-category">{{ product.category }}</p>
+        <p class="product-price">{{ product.price | number:'1.2-2' }} Le / {{ product.unit }}</p>
+        <div class="product-info-row">
+          <span class="badge" [class.bg-success]="product.available" [class.bg-danger]="!product.available">
+            {{ product.available ? 'Available' : 'Unavailable' }}
+          </span>
+          <span class="product-quantity">Qty: {{ product.quantity }}</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-sm btn-outline-primary" (click)="editProduct(product.id)">
+            <i class="bi bi-pencil-square"></i> Edit
+          </button>
+          <button class="btn btn-sm btn-outline-danger" (click)="deleteProduct(product.id)">
+            <i class="bi bi-trash"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

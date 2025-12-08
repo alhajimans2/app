@@ -1,0 +1,96 @@
+<div class="container mt-4">
+  <div class="card-advanced">
+    <div class="card-body">
+      <h2 class="card-title"><i class="bi bi-plus-circle"></i> Add New Product</h2>
+      <p class="card-text">Fill out the form below to add a new product to your inventory.</p>
+
+      <div *ngIf="successMessage" class="alert alert-success mt-3">
+        {{ successMessage }}
+      </div>
+      <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="mt-4">
+        <!-- Product Name -->
+        <div class="mb-3">
+          <label for="name" class="form-label">Product Name</label>
+          <input type="text" id="name" formControlName="name" class="form-control" placeholder="e.g., Fresh Tomatoes" required>
+          <div *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched" class="text-danger">
+            Product Name is required.
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" formControlName="description" class="form-control" rows="3" placeholder="Detailed description of the product" required></textarea>
+          <div *ngIf="productForm.get('description')?.invalid && productForm.get('description')?.touched" class="text-danger">
+            Description is required.
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <input type="text" id="category" formControlName="category" class="form-control" placeholder="e.g., Vegetables, Fruits" required>
+          <div *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched" class="text-danger">
+            Category is required.
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Price -->
+          <div class="col-md-6 mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" id="price" formControlName="price" class="form-control" placeholder="e.g., 2.50" required step="0.01">
+            <div *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched" class="text-danger">
+              Valid Price is required.
+            </div>
+          </div>
+
+          <!-- Unit -->
+          <div class="col-md-6 mb-3">
+            <label for="unit" class="form-label">Unit</label>
+            <input type="text" id="unit" formControlName="unit" class="form-control" placeholder="e.g., kg, dozen" required>
+            <div *ngIf="productForm.get('unit')?.invalid && productForm.get('unit')?.touched" class="text-danger">
+              Unit is required.
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Quantity -->
+          <div class="col-md-6 mb-3">
+            <label for="quantity" class="form-label">Quantity Available</label>
+            <input type="number" id="quantity" formControlName="quantity" class="form-control" placeholder="e.g., 100" required min="1">
+            <div *ngIf="productForm.get('quantity')?.invalid && productForm.get('quantity')?.touched" class="text-danger">
+              Quantity is required and must be at least 1.
+            </div>
+          </div>
+
+          <!-- Minimum Order -->
+          <div class="col-md-6 mb-3">
+            <label for="minimumOrder" class="form-label">Minimum Order Quantity</label>
+            <input type="number" id="minimumOrder" formControlName="minimumOrder" class="form-control" placeholder="e.g., 1" min="0">
+            <div *ngIf="productForm.get('minimumOrder')?.invalid && productForm.get('minimumOrder')?.touched" class="text-danger">
+              Minimum Order must be a non-negative number.
+            </div>
+          </div>
+        </div>
+
+        <!-- Available Status -->
+        <div class="form-check mb-3">
+          <input type="checkbox" id="available" formControlName="available" class="form-check-input">
+          <label class="form-check-label" for="available">Available for Sale</label>
+        </div>
+
+        <button type="submit" class="btn btn-success" [disabled]="productForm.invalid || loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          {{ loading ? 'Adding...' : 'Add Product' }}
+        </button>
+        <button type="button" class="btn btn-secondary ms-2" (click)="cancelAddProduct()">Cancel</button>
+      </form>
+    </div>
+  </div>
+</div>
